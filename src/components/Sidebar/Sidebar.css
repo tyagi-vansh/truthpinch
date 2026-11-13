@@ -1,0 +1,190 @@
+.sidebar {
+  width: 100%;
+  min-width: 0;
+}
+
+.sidebar-section {
+  width: 100%;
+
+  background: var(--color-white);
+
+  border: 1px solid var(--color-gray-200);
+
+  border-radius: var(--radius-lg);
+
+  padding: clamp(12px, 1.5vw, 16px);
+
+  box-shadow: var(--shadow-sm);
+
+  margin-bottom: 16px;
+}
+
+.sidebar-section .section-header {
+  margin-bottom: 5px;
+}
+
+.latest-news-item {
+  display: grid;
+
+  grid-template-columns: 32px minmax(0, 1fr);
+
+  gap: 9px;
+
+  padding: 11px 0;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.latest-news-item:last-child {
+  border-bottom: none;
+}
+
+.latest-number {
+  color: #cbd2df;
+
+  font-size: 19px;
+
+  font-weight: 900;
+}
+
+.latest-news-item h3 {
+  margin: 0 0 3px;
+
+  font-size: 12px;
+
+  line-height: 1.45;
+}
+
+.latest-news-item small {
+  color: var(--color-gray-500);
+
+  font-size: 9px;
+}
+
+.sidebar-ad {
+  width: 100%;
+
+  min-height: 100px;
+
+  background: var(--color-white);
+
+  border: 1px dashed var(--color-gray-300);
+
+  border-radius: var(--radius-md);
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 16px;
+
+  color: #9aa4b5;
+
+  text-align: center;
+}
+
+.sidebar-ad span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.sidebar-ad small {
+  margin-top: 3px;
+  font-size: 9px;
+}
+
+.popular-news-item {
+  display: grid;
+
+  grid-template-columns:
+    minmax(65px, 76px)
+    minmax(0, 1fr);
+
+  gap: 10px;
+
+  padding: 10px 0;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.popular-news-item:last-child {
+  border-bottom: none;
+}
+
+.popular-thumb {
+  width: 100%;
+
+  aspect-ratio: 1.25;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 8px;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--color-navy),
+      var(--color-red)
+    );
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 900;
+}
+
+.popular-news-item span {
+  color: var(--color-red);
+
+  font-size: 8px;
+
+  font-weight: 900;
+}
+
+.popular-news-item h3 {
+  margin: 3px 0;
+
+  font-size: 11px;
+
+  line-height: 1.4;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+  .sidebar {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    align-items: start;
+  }
+
+  .sidebar-section,
+  .sidebar-ad {
+    margin-bottom: 0;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .sidebar {
+    display: block;
+  }
+
+  .sidebar-section,
+  .sidebar-ad {
+    margin-bottom: 14px;
+  }
+}

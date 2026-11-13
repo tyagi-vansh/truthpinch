@@ -1,0 +1,133 @@
+/* =========================================================
+   TRUTH PINCH — NEWS CARD
+========================================================= */
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(7, 26, 73, 0.1);
+}
+
+/* ── IMAGE ───────────────────────────────────────────── */
+
+.news-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.news-card-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    125deg,
+    transparent 0 34px,
+    rgba(7, 26, 73, 0.04) 35px 38px
+  );
+}
+
+.news-card-img span {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(11px, 1.1vw, 14px);
+  font-weight: 900;
+  color: var(--color-navy);
+  text-align: center;
+  padding: 4px 10px;
+}
+
+/* tones */
+.news-card-img.tone-navy   { background: linear-gradient(135deg, #eef4ff, #dce8ff); }
+.news-card-img.tone-red    { background: linear-gradient(135deg, #fff1f2, #ffe0e2); }
+.news-card-img.tone-dark   { background: linear-gradient(135deg, #eef1f5, #e3e7ed); }
+.news-card-img.tone-blue   { background: linear-gradient(135deg, #edf7ff, #dcefff); }
+.news-card-img.tone-purple { background: linear-gradient(135deg, #f6f0ff, #ebe0ff); }
+.news-card-img.tone-orange { background: linear-gradient(135deg, #fff4e8, #ffe7cc); }
+.news-card-img.tone-green  { background: linear-gradient(135deg, #ecf9f1, #ddf3e6); }
+
+/* ── BODY ────────────────────────────────────────────── */
+
+.news-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  flex: 1;
+}
+
+/* ── CATEGORY ────────────────────────────────────────── */
+
+.news-card-cat {
+  display: inline-block;
+  color: var(--color-navy);
+  font-size: 11px;
+  font-weight: 800;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--color-navy);
+  width: fit-content;
+  line-height: 1.2;
+}
+
+/* ── TITLE ───────────────────────────────────────────── */
+
+.news-card-title {
+  margin: 0;
+  color: var(--color-black);
+  font-size: clamp(13px, 1.1vw, 15px);
+  font-weight: 800;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── EXCERPT ─────────────────────────────────────────── */
+
+.news-card-excerpt {
+  margin: 0;
+  color: var(--color-gray-500);
+  font-size: clamp(10px, 0.85vw, 11px);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── TIME ────────────────────────────────────────────── */
+
+.news-card-time {
+  margin-top: auto;
+  color: #9faccc;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .news-card-body {
+    padding: 12px 14px 14px;
+  }
+
+  .news-card-title {
+    font-size: 14px;
+  }
+}

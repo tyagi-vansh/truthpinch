@@ -1,0 +1,140 @@
+/* =========================================================
+   TRUTH PINCH — BREAKING NEWS BAR
+========================================================= */
+
+.breaking-bar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.breaking-bar-inner {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 2.5vw, 40px);
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── LABEL ───────────────────────────────────────────── */
+
+.breaking-label {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--color-red);
+  color: #ffffff;
+  padding: 7px 14px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  /* slight right wedge */
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+  padding-right: 22px;
+}
+
+/* ── TICKER ──────────────────────────────────────────── */
+
+.breaking-ticker {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-inline: 14px;
+  border-right: 1px solid var(--color-gray-200);
+}
+
+.breaking-ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: breakingScroll 35s linear infinite;
+}
+
+.breaking-ticker-track span {
+  display: inline-block;
+  padding-right: 80px;
+  color: var(--color-black);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@keyframes breakingScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.breaking-ticker:hover .breaking-ticker-track {
+  animation-play-state: paused;
+}
+
+/* ── META (date / location) ──────────────────────────── */
+
+.breaking-meta {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 14px;
+  color: var(--color-gray-500);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.breaking-meta-sep {
+  color: var(--color-gray-300);
+}
+
+/* ── TABLET ──────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .breaking-meta {
+    display: none;
+  }
+
+  .breaking-ticker {
+    border-right: none;
+  }
+}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .breaking-bar-inner {
+    min-height: 36px;
+    padding-inline: 0;
+    gap: 0;
+  }
+
+  .breaking-label {
+    font-size: 10px;
+    padding: 6px 20px 6px 12px;
+  }
+
+  .breaking-ticker {
+    padding-inline: 10px;
+  }
+
+  .breaking-ticker-track span {
+    font-size: 11px;
+  }
+}
+
+/* ── Breaking links ──────────────────────────────────── */
+.breaking-link {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.breaking-link:hover {
+  text-decoration: underline;
+}
+
+.breaking-sep {
+  color: var(--color-gray-300);
+}
