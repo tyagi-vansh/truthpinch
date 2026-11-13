@@ -5,7 +5,7 @@ import {
   Youtube,
 } from "lucide-react";
 
-import "./YouTubeSidebar.css";
+import "./YoutubeSidebar.css";
 
 const youtubeVideos = [
   {
