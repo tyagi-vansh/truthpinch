@@ -188,20 +188,18 @@ function Article() {
               )}
 
               {/* Body — WordPress returns HTML; render it directly */}
-              <div
-                className="article-content"
-                dangerouslySetInnerHTML={
-                  article.content
-                    ? { __html: article.content }
-                    : undefined
-                }
-              >
-                {!article.content && (
+              {article.content ? (
+                <div
+                  className="article-content"
+                  dangerouslySetInnerHTML={{ __html: article.content }}
+                />
+              ) : (
+                <div className="article-content">
                   <p className="article-no-body">
                     इस खबर का विस्तृत विवरण जल्द प्रकाशित किया जाएगा।
                   </p>
-                )}
-              </div>
+                </div>
+              )}
 
               {/* Share */}
               <div className="article-share">
