@@ -7,8 +7,7 @@
 //
 // =========================================================
 
-export const WP_API_BASE =
-  import.meta.env.VITE_WP_API_BASE || "https://yourdomain.com/wp-json/wp/v2";
+export const WP_API_BASE = "https://public-api.wordpress.com/wp/v2/sites/truthpinchnews.wordpress.com";
 
 /**
  * Generic fetch wrapper for the WordPress REST API.
